@@ -1,0 +1,20 @@
+<?php 
+return [
+  'menu' => [
+    'salaryGroup' => 'گروه های حقوق و دستمزد',
+    'salaryComponents' => 'اجزای حقوق و دستمزد',
+    'salaryTds' => 'TDS حقوق',
+    'payrollSettings' => 'تنظیمات حقوق و دستمزد',
+    'payroll' => 'حقوق و دستمزد',
+    'employeeSalary' => 'حقوق کارمند',
+    'monthly' => 'ماهانه',
+    'weekly' => 'هفتگی',
+    'biweekly' => 'دو هفته نامه',
+    'semimonthly' => 'نیمه ماهانه',
+  ],
+  'week' => 'هفته',
+  'duration' => 'مدت زمان',
+  'allowPayrollGenerate' => 'اجازه ایجاد حقوق و دستمزد',
+  'selectWeek' => 'هفته را انتخاب کنید',
+  'selectRange' => 'Range را انتخاب کنید',
+];

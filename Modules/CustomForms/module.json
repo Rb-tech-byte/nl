@@ -1,0 +1,13 @@
+{
+    "name": "CustomForms",
+    "alias": "customforms",
+    "description": "Custom Form Builder module for public and private forms",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CustomForms\\Providers\\CustomFormsServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

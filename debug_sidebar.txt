@@ -1,0 +1,46 @@
+// Debug Sidebar Visibility
+$user = auth()->user() ?? \App\Models\User::first();
+echo "User: " . $user->name . " (ID: $user->id)\n";
+echo "Role: " . $user->roles->first()->name . "\n";
+echo "Company: " . $user->company_id . "\n\n";
+
+// 1. Check Module Active Status
+$modules = user_modules();
+echo "1. Is 'research' in user_modules()? ";
+if (in_array('research', $modules)) {
+    echo "YES (Module is Active)\n";
+} else {
+    echo "NO (Module is NOT Active)\n";
+    // Check DB directly if NO
+    $setting = \App\Models\ModuleSetting::where('company_id', $user->company_id)
+        ->where('type', 'admin') // Assuming admin check
+        ->where('module_name', 'research')
+        ->first();
+    echo "   DB Setting: " . ($setting ? $setting->status : 'Not Found') . "\n";
+}
+
+// 2. Check Permission Status
+$perms = sidebar_user_perms();
+echo "\n2. Permission 'view_research' Value: ";
+if (isset($perms['view_research'])) {
+    echo $perms['view_research'] . "\n";
+    if ($perms['view_research'] == 5 || $perms['view_research'] == 'none') {
+        echo "   (This HIDES the menu item)\n";
+    } else {
+        echo "   (This should SHOW the menu item - 4 means 'All', 1 means 'Added')\n";
+    }
+} else {
+    echo "NOT SET (Undefined key)\n";
+}
+
+// 3. User Permission count
+$userPerm = \App\Models\UserPermission::where('user_id', $user->id)
+    ->whereHas('permission', function($q) {
+        $q->where('name', 'view_research');
+    })->first();
+
+echo "\n3. Raw User Permission Limit: ";
+echo $userPerm ? $userPerm->permission_type_id : "None found in user_permissions table";
+echo "\n";
+
+exit();

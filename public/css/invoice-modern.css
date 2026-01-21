@@ -1,0 +1,464 @@
+/* Modern Invoice Layout Improvements */
+
+/* Invoice Header Actions - Make them prominent */
+.invoice-header-actions
+{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.invoice-action-btn
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.invoice-action-btn:hover
+{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+.invoice-action-btn i
+{
+    font-size: 16px;
+}
+
+/* Primary Action - Download */
+.invoice-action-btn.btn-download
+{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+}
+
+.invoice-action-btn.btn-download:hover
+{
+    background: linear-gradient(135deg, #5568d3 0%, #653a8b 100%);
+    color: #ffffff;
+}
+
+/* Print Button */
+.invoice-action-btn.btn-print
+{
+    background: #ffffff;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.invoice-action-btn.btn-print:hover
+{
+    background: #667eea;
+    color: #ffffff;
+}
+
+/* Thermal Print Button */
+.invoice-action-btn.btn-thermal
+{
+    background: #10b981;
+    color: #ffffff;
+}
+
+.invoice-action-btn.btn-thermal:hover
+{
+    background: #059669;
+}
+
+/* Send Button */
+.invoice-action-btn.btn-send
+{
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.invoice-action-btn.btn-send:hover
+{
+    background: #2563eb;
+}
+
+/* Edit Button */
+.invoice-action-btn.btn-edit
+{
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+.invoice-action-btn.btn-edit:hover
+{
+    background: #d97706;
+}
+
+/* Delete Button */
+.invoice-action-btn.btn-delete
+{
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.invoice-action-btn.btn-delete:hover
+{
+    background: #dc2626;
+}
+
+/* More Actions Dropdown */
+.invoice-action-btn.btn-more
+{
+    background: #6b7280;
+    color: #ffffff;
+}
+
+.invoice-action-btn.btn-more:hover
+{
+    background: #4b5563;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px)
+{
+    .invoice-header-actions
+    {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .invoice-action-btn
+    {
+        flex: 1 1 calc(50% - 4px);
+        min-width: 140px;
+        padding: 10px 16px;
+        font-size: 13px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px)
+{
+    .invoice-action-btn
+    {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+/* Invoice Card Modern Styling */
+.invoice
+{
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+    overflow: hidden;
+}
+
+.invoice .card-body
+{
+    padding: 32px !important;
+}
+
+/* Invoice Table Improvements */
+.invoice-table-wrapper
+{
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.invoice-table-wrapper table
+{
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Invoice Items Table */
+.invoice .table
+{
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.invoice .table thead
+{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.invoice .table thead th
+{
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 16px 12px;
+    border: none;
+}
+
+.invoice .table tbody tr
+{
+    transition: background 0.2s ease;
+}
+
+.invoice .table tbody tr:hover
+{
+    background: #f8f9fa;
+}
+
+.invoice .table tbody td
+{
+    padding: 14px 12px;
+    vertical-align: middle;
+}
+
+/* Invoice Summary Box */
+.invoice-summary
+{
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.invoice-summary .summary-row
+{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.invoice-summary .summary-row:last-child
+{
+    border-bottom: none;
+    font-size: 18px;
+    font-weight: 700;
+    color: #667eea;
+    padding-top: 16px;
+    margin-top: 8px;
+    border-top: 2px solid #667eea;
+}
+
+/* Status Badges */
+.invoice-status
+{
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.invoice-status.status-paid
+{
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.invoice-status.status-unpaid
+{
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.invoice-status.status-partial
+{
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.invoice-status.status-draft
+{
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* Print Styles */
+@media print
+{
+
+    .invoice-header-actions,
+    .invoice-action-btn,
+    .btn,
+    .dropdown,
+    .no-print
+    {
+        display: none !important;
+    }
+
+    .invoice
+    {
+        box-shadow: none !important;
+        border: 1px solid #dee2e6 !important;
+    }
+
+    .invoice .card-body
+    {
+        padding: 20px !important;
+    }
+
+    @page
+    {
+        margin: 1cm;
+    }
+}
+
+/* Thermal Print Styles */
+@media print and (max-width: 80mm)
+{
+    body
+    {
+        width: 80mm;
+        font-size: 10px;
+    }
+
+    .invoice
+    {
+        width: 100%;
+        margin: 0;
+        padding: 5mm;
+    }
+
+    .invoice-table-wrapper
+    {
+        padding: 0;
+    }
+
+    table
+    {
+        font-size: 9px;
+    }
+
+    h1,
+    h2,
+    h3
+    {
+        font-size: 12px;
+    }
+}
+
+/* Loading State for Buttons */
+.invoice-action-btn.loading
+{
+    pointer-events: none;
+    opacity: 0.7;
+    position: relative;
+}
+
+.invoice-action-btn.loading::after
+{
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin
+{
+    to
+    {
+        transform: rotate(360deg);
+    }
+}
+
+/* Invoice Number Highlight */
+.inv-num-date
+{
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.inv-num-date td
+{
+    padding: 8px 12px;
+}
+
+/* Company Logo */
+#logo
+{
+    max-height: 60px;
+    object-fit: contain;
+}
+
+/* Client Info Box */
+.client-info-box
+{
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+/* Notes Section */
+.invoice-notes
+{
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 24px;
+}
+
+/* Terms Section */
+.invoice-terms
+{
+    background: #f0f9ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+/* Signature Section */
+#signatory
+{
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px solid #e5e7eb;
+}
+
+/* Accessibility Improvements */
+.invoice-action-btn:focus
+{
+    outline: 3px solid rgba(102, 126, 234, 0.5);
+    outline-offset: 2px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark)
+{
+    .invoice-header-actions
+    {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    }
+
+    .invoice-table-wrapper
+    {
+        background: #1f2937;
+    }
+
+    .invoice-summary
+    {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    }
+}

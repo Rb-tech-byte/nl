@@ -1,0 +1,13 @@
+{
+    "name": "Research",
+    "alias": "research",
+    "description": "Research Work Records",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Research\\Providers\\ResearchServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

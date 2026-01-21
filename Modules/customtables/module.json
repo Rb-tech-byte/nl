@@ -1,0 +1,13 @@
+{
+    "name": "Customtables",
+    "alias": "customtables",
+    "description": "Custom Data Tables for WorkSuit",
+    "keywords": [],
+    "active": 1,
+    "order": 1,
+    "providers": [
+        "Modules\\Customtables\\Providers\\CustomTablesServiceProvider"
+    ],
+    "aliases": {},
+    "files": []
+}
